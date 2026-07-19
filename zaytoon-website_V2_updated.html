@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaytoon Business Solutions — Banking at the Village Doorstep</title>
+<meta name="description" content="জয়তুন বিজনেস সলিউশনস — ভিলেজ ডিজিটাল বুথের মাধ্যমে দেশের প্রতিটি গ্রামে ডিজিটাল আর্থিক সেবা। Banking for the villagers, the unbanked, the unreached.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ZAYTOON — olive grove token system
+   ink #1D2A17 · leaf #3E5A2C · olive #71823B · gold #C9A227
+   paper #F5F4E7 · mist #E6E9D4
+   Display EN: Fraunces · Display BN: Noto Serif Bengali
+   Body: Instrument Sans / Noto Sans Bengali
+============================================================ */
+:root{
+  --ink:#1D2A17;
+  --leaf:#3E5A2C;
+  --leaf-deep:#2C4220;
+  --olive:#71823B;
+  --gold:#C9A227;
+  --gold-soft:#E3C558;
+  --paper:#F5F4E7;
+  --mist:#E6E9D4;
+  --card:#FCFBF3;
+  --line:rgba(29,42,23,.14);
+  --bn:'Noto Serif Bengali',serif;
+  --bn-body:'Noto Sans Bengali',sans-serif;
+  --en:'Fraunces',serif;
+  --body:'Instrument Sans','Noto Sans Bengali',sans-serif;
+  --display:var(--en);      /* heading face, switched per lang */
+  --text:'Instrument Sans','Noto Sans Bengali',sans-serif;
+  --accent-face:var(--bn);  /* the OTHER language's serif, used as accent */
+  --r:14px;
+  --shadow:0 18px 44px -18px rgba(29,42,23,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold-soft);color:var(--ink)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+
+/* ---------- top ticker ---------- */
+.ticker{
+  background:var(--ink);color:var(--paper);
+  font-size:13.5px;letter-spacing:.3px;overflow:hidden;white-space:nowrap;
+}
+.ticker__inner{display:inline-flex;gap:60px;padding:11px 0;animation:tick 38s linear infinite;will-change:transform}
+.ticker:hover .ticker__inner{animation-play-state:paused}
+.ticker span{display:inline-flex;align-items:center;gap:11px;font-family:var(--text);font-weight:500;color:#DCE2C9}
+.ticker b{color:var(--gold-soft);font-weight:600}
+.ticker .dot{width:5px;height:5px;border-radius:50%;background:var(--olive);flex:none}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- nav ---------- */
+.site-head{position:fixed;top:0;left:0;right:0;z-index:70}
+body{padding-top:var(--headH,111px)}
+#top,#services,#vdb,#udokta,#team,#news,#faq{scroll-margin-top:calc(var(--headH,111px) + 10px)}
+.nav{
+  position:relative;
+  background:rgba(245,244,231,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav__row{display:flex;align-items:center;justify-content:space-between;height:86px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand__mark{height:52px;width:auto;flex:none;border-radius:9px;display:block;box-shadow:0 6px 16px -8px rgba(29,42,23,.4)}
+.brand__name{font-family:var(--en);font-weight:600;font-size:21px;letter-spacing:.2px;line-height:1.05}
+.brand__name small{display:block;font-family:var(--body);font-weight:500;font-size:10.5px;letter-spacing:2.6px;text-transform:uppercase;color:var(--olive)}
+.foot__brand .brand__logowrap{display:inline-flex;padding:9px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.foot__brand .brand__mark{height:44px;box-shadow:none}
+.nav__links{display:flex;gap:18px;align-items:center;font-weight:600;font-size:14px}
+.nav__links a{position:relative;padding:6px 0;color:var(--leaf-deep)}
+.nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width .25s}
+.nav__links a:hover::after{width:100%}
+.nav__links a.btn{padding:13px 26px}
+.nav__links a.btn::after{display:none}
+.nav__links a.btn--solid{color:#fff}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--text);font-weight:600;font-size:15.5px;
+  padding:13px 26px;border-radius:100px;border:1.5px solid transparent;
+  cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn--solid{background:var(--leaf);color:#fff;box-shadow:0 10px 24px -10px rgba(62,90,44,.55)}
+.btn--solid:hover{background:var(--leaf-deep);transform:translateY(-2px)}
+.btn--ghost{border-color:var(--leaf);color:var(--leaf-deep);background:transparent}
+.btn--ghost:hover{background:var(--mist)}
+.btn--gold{background:var(--gold);color:var(--ink)}
+.btn--gold:hover{background:var(--gold-soft);transform:translateY(-2px)}
+.nav__burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.nav__burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.25s}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:clamp(56px,8vw,104px) 0 clamp(60px,8vw,110px)}
+.hero__grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,5vw,80px);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--olive);
+  margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:34px;height:1.5px;background:var(--gold)}
+.hero h1{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(38px,5.6vw,68px);line-height:1.14;letter-spacing:-.6px;
+  color:var(--ink);
+}
+.hero h1 em{font-style:normal;color:var(--leaf);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;left:0;bottom:-4px;width:100%;height:12px}
+.hero__en{
+  font-family:var(--accent-face);font-weight:500;font-size:clamp(17px,1.8vw,21px);
+  color:var(--leaf-deep);margin:18px 0 14px;line-height:1.55;
+}
+.hero__sub{font-family:var(--text);font-size:16px;line-height:1.7;color:#4A5540;max-width:50ch;margin-bottom:34px}
+.hero__cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:44px}
+.hero__partners{border-top:1px solid var(--line);padding-top:24px}
+.hero__partners p{font-size:11.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--olive);font-weight:600;margin-bottom:14px;white-space:nowrap}
+.plogos{
+  display:flex;gap:10px;flex-wrap:nowrap;overflow-x:auto;align-items:center;white-space:nowrap;
+  padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+}
+.plogos span{
+  font-family:var(--en);font-weight:600;font-size:13.5px;color:var(--leaf-deep);
+  border:1px solid var(--line);border-radius:100px;padding:8px 17px;background:var(--paper);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.plogos span:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(29,42,23,.35);border-color:var(--olive)}
+/* ---------- the signature: booth day-ledger (খাতা) ---------- */
+.khata{position:relative}
+.khata__leafbg{position:absolute;inset:-40px -30px auto auto;width:290px;opacity:.16;pointer-events:none}
+.khata__card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;box-shadow:var(--shadow);overflow:hidden;
+  transform:rotate(1.4deg);
+}
+.khata__head{
+  background:var(--leaf);color:#fff;padding:18px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.khata__head h3{font-family:var(--display);font-size:18px;font-weight:600;line-height:1.3}
+.khata__head h3 small{display:block;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#CFE0BC;margin-top:2px}
+.khata__live{display:flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:1.5px;font-weight:600;color:var(--gold-soft)}
+.khata__live i{width:8px;height:8px;border-radius:50%;background:var(--gold-soft);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.khata__rows{padding:8px 0;min-height:296px}
+.krow{
+  display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;
+  padding:14px 24px;border-bottom:1px dashed var(--line);
+  opacity:0;transform:translateY(10px);animation:rise .5s ease forwards;
+}
+@keyframes rise{to{opacity:1;transform:none}}
+.krow__ic{
+  width:44px;height:44px;border-radius:12px;background:var(--mist);
+  display:flex;align-items:center;justify-content:center;color:var(--leaf);
+}
+.krow__ic svg{width:22px;height:22px}
+.krow__t{font-family:var(--text)}
+.krow__t b{display:block;font-weight:600;font-size:15.5px;color:var(--ink)}
+.krow__t small{color:#6B7660;font-size:12.5px}
+.krow__amt{font-family:var(--en);font-weight:600;font-size:17px;color:var(--leaf);white-space:nowrap}
+.krow__amt.debit{color:#A0501F}
+.khata__foot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 24px;background:var(--mist);
+  font-family:var(--text);font-size:13.5px;color:#4A5540;
+}
+.khata__foot b{font-family:var(--en);font-size:19px;color:var(--ink);font-weight:600}
+.khata__stamp{
+  position:absolute;right:22px;bottom:74px;width:92px;height:92px;
+  border:2.5px solid rgba(62,90,44,.45);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--display);font-size:11.5px;font-weight:700;color:rgba(62,90,44,.55);
+  transform:rotate(-14deg);line-height:1.45;pointer-events:none;
+}
+
+/* ---------- stats band ---------- */
+.stats{background:var(--ink);color:var(--paper);padding:clamp(44px,6vw,72px) 0}
+.stats__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.stat{border-left:2px solid rgba(201,162,39,.5);padding-left:22px}
+.stat b{
+  font-family:var(--en);font-weight:600;font-size:clamp(34px,3.6vw,50px);
+  display:block;line-height:1.05;color:#fff;
+}
+.stat b .bn{font-family:var(--bn)}
+.stat span{font-family:var(--text);font-size:14.5px;color:#B9C2A6;display:block;margin-top:8px}
+
+/* ---------- sections ---------- */
+section{padding:clamp(70px,9vw,120px) 0}
+.sec-head{max-width:720px;margin-bottom:clamp(38px,5vw,58px)}
+.sec-head h2{
+  font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,46px);
+  line-height:1.28;letter-spacing:-.3px;
+}
+.sec-head h2 span{color:var(--leaf)}
+.sec-head .en{font-family:var(--accent-face);font-weight:500;color:var(--olive);font-size:17px;margin-top:12px}
+.sec-head p.lead{font-family:var(--text);color:#4A5540;margin-top:14px;max-width:60ch}
+
+/* services */
+.svc{background:var(--mist)}
+.svc__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.scard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:30px 28px 28px;position:relative;overflow:hidden;
+  transition:transform .22s,box-shadow .22s;
+}
+.scard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.scard::after{
+  content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--gold);transition:width .3s;
+}
+.scard:hover::after{width:100%}
+.scard__ic{width:50px;height:50px;border-radius:13px;background:var(--mist);display:flex;align-items:center;justify-content:center;color:var(--leaf);margin-bottom:20px}
+.scard__ic svg{width:25px;height:25px}
+.scard h3{font-family:var(--display);font-weight:700;font-size:20px;margin-bottom:4px}
+.scard .en{font-family:var(--accent-face);font-size:13.5px;color:var(--olive);font-weight:500;margin-bottom:12px}
+.scard p{font-family:var(--text);font-size:14.5px;color:#4A5540}
+.scard .tag{
+  position:absolute;top:20px;right:20px;font-size:10.5px;font-weight:700;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--ink);background:var(--gold-soft);
+  padding:4px 11px;border-radius:100px;
+}
+
+/* VDB — how it works */
+.vdb__grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,5vw,80px);align-items:center}
+.booth-art{position:relative;padding:10px}
+.booth-art svg{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(29,42,23,.18))}
+.steps{display:grid;gap:0}
+.step{
+  display:grid;grid-template-columns:58px 1fr;gap:22px;padding:24px 0;
+  border-bottom:1px dashed var(--line);
+}
+.step:last-child{border-bottom:0}
+.step__n{
+  width:58px;height:58px;border-radius:50%;border:1.5px solid var(--leaf);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--en);font-weight:600;font-size:19px;color:var(--leaf);
+  background:var(--card);
+}
+.step h4{font-family:var(--display);font-size:19px;font-weight:700;margin-bottom:4px}
+.step p{font-family:var(--text);font-size:14.5px;color:#4A5540}
+
+/* উদ্যোক্তা */
+.udk{background:var(--leaf-deep);color:var(--paper);position:relative;overflow:hidden}
+.udk .sec-head h2{color:#fff}
+.udk .sec-head h2 span{color:var(--gold-soft)}
+.udk .sec-head .en{color:#AEC49A}
+.udk__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(38px,5vw,72px);align-items:start}
+.udk__points{display:grid;gap:18px;margin-top:8px}
+.upoint{display:flex;gap:16px;align-items:flex-start}
+.upoint svg{width:24px;height:24px;flex:none;color:var(--gold-soft);margin-top:3px}
+.upoint b{font-family:var(--display);font-size:17.5px;font-weight:600;display:block;color:#fff}
+.upoint p{font-family:var(--text);font-size:14px;color:#C4D1B4;margin-top:3px}
+.udk__card{
+  background:var(--card);color:var(--ink);border-radius:18px;padding:36px 34px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.45);
+}
+.udk__card h3{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:6px}
+.udk__card .en{font-family:var(--accent-face);color:var(--olive);font-size:14px;margin-bottom:22px}
+.req{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line);font-family:var(--text);font-size:14.5px}
+.req:last-of-type{border-bottom:0;margin-bottom:20px}
+.req b{font-family:var(--en);font-weight:600;color:var(--leaf-deep);text-align:right}
+/* team */
+.team__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;text-align:center;transition:transform .2s,box-shadow .2s}
+.tcard:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.tcard__av{
+  width:74px;height:74px;border-radius:50%;margin:0 auto 16px;
+  background:linear-gradient(135deg,var(--leaf),var(--olive));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--en);font-weight:600;font-size:24px;color:#fff;
+}
+.tcard.lead .tcard__av{background:linear-gradient(135deg,#8A6A10,var(--gold))}
+.tcard h4{font-family:var(--en);font-weight:600;font-size:16.5px}
+.tcard span{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--olive);font-weight:600;display:block;margin-top:5px}
+
+/* news */
+.news{background:var(--mist)}
+.news__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
+.ncard:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.ncard time{font-size:11.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--olive);font-weight:600}
+.ncard h3{font-family:var(--display);font-weight:600;font-size:18.5px;line-height:1.5;flex:1}
+.ncard a{color:var(--leaf);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.ncard a svg{width:15px;height:15px;transition:transform .2s}
+.ncard a:hover svg{transform:translateX(4px)}
+
+/* FAQ */
+.faq__list{max-width:820px}
+.faq__item{border-bottom:1px solid var(--line)}
+.faq__q{
+  width:100%;background:none;border:0;cursor:pointer;text-align:left;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:22px 4px;font-family:var(--display);font-weight:600;font-size:18px;color:var(--ink);
+}
+.faq__q svg{width:20px;height:20px;flex:none;color:var(--leaf);transition:transform .25s}
+.faq__item.open .faq__q svg{transform:rotate(45deg)}
+.faq__a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq__a p{font-family:var(--text);color:#4A5540;padding:0 4px 24px;max-width:64ch;font-size:15px}
+
+/* footer CTA + footer */
+.fcta{background:var(--leaf);color:#fff;text-align:center;position:relative;overflow:hidden}
+.fcta h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.4vw,50px);line-height:1.3;max-width:20ch;margin:0 auto 14px}
+.fcta p{font-family:var(--accent-face);color:#CFE0BC;font-size:18px;margin-bottom:36px}
+.fcta .olive-line{position:absolute;opacity:.12;width:420px;pointer-events:none}
+.fcta .ol-l{left:-90px;bottom:-60px;transform:rotate(18deg)}
+.fcta .ol-r{right:-90px;top:-60px;transform:rotate(198deg)}
+footer{background:var(--ink);color:#AEB8A0;padding:64px 0 30px;font-size:14px}
+.foot__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:46px}
+.foot__grid h5{font-family:var(--en);color:#fff;font-weight:600;font-size:15px;margin-bottom:16px}
+.foot__grid ul{list-style:none;display:grid;gap:10px;font-family:var(--text)}
+.foot__grid a:hover{color:var(--gold-soft)}
+.foot__brand p{font-family:var(--text);margin:14px 0 18px;max-width:34ch}
+.foot__soc{display:flex;gap:12px}
+.foot__soc a{width:38px;height:38px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s}
+.foot__soc a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.foot__soc svg{width:17px;height:17px}
+.foot__bar{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#7E8A70}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:1020px){
+  .hero__grid,.vdb__grid,.udk__grid{grid-template-columns:1fr}
+  .khata{max-width:520px;margin:0 auto}
+  .stats__grid{grid-template-columns:repeat(2,1fr)}
+  .svc__grid{grid-template-columns:repeat(2,1fr)}
+  .team__grid{grid-template-columns:repeat(2,1fr)}
+  .news__grid{grid-template-columns:1fr}
+  .foot__grid{grid-template-columns:1fr 1fr}
+  .booth-art{max-width:440px;margin:0 auto}
+}
+@media(max-width:700px){
+  .nav__links{
+    position:fixed;inset:var(--headH,111px) 0 auto 0;background:var(--paper);
+    flex-direction:column;gap:0;padding:10px 0 22px;border-bottom:1px solid var(--line);
+    transform:translateY(-130%);transition:transform .3s;z-index:50;
+  }
+  .nav__links.open{transform:none}
+  .nav__links a{padding:13px 28px;width:100%}
+  .nav__links .btn{margin:12px 28px 0}
+  .nav__burger{display:block}
+  .nav__row{height:70px}
+  .brand__mark{height:40px}
+  .svc__grid{grid-template-columns:1fr}
+  .stats__grid{grid-template-columns:1fr 1fr;gap:26px}
+  .step{grid-template-columns:46px 1fr;gap:16px}
+  .step__n{width:46px;height:46px;font-size:16px}
+}
+
+/* ---------- localization ---------- */
+html[lang="en"]{--display:var(--en);--text:'Instrument Sans',sans-serif;--accent-face:var(--bn)}
+html[lang="bn"]{--display:var(--bn);--text:var(--bn-body);--accent-face:var(--en)}
+html[lang="bn"] .stat b{font-family:var(--bn)}
+html[lang="bn"] .krow__amt,html[lang="bn"] .khata__foot b{font-family:var(--bn)}
+html[lang="en"] body{font-size:16px}
+.lang{
+  display:inline-flex;border:1.5px solid var(--leaf);border-radius:100px;
+  overflow:hidden;cursor:pointer;background:var(--card);padding:0;font-family:var(--body);
+}
+.lang span{padding:8px 15px;font-size:13px;font-weight:600;color:var(--leaf-deep);transition:.2s}
+.lang span.on{background:var(--leaf);color:#fff}
+.nav__links .lang{margin-left:6px}
+@media(max-width:700px){.nav__links .lang{margin:14px 28px 0;width:max-content}}
+
+/* image gallery marquee (after header) */
+.gallery{padding:24px 0 6px;overflow:hidden}
+.gallery__track{display:flex;gap:18px;width:max-content;animation:gscroll 46s linear infinite;padding:0 18px}
+.gallery:hover .gallery__track{animation-play-state:paused}
+.gallery.static{overflow-x:auto}
+.gallery.static .gallery__track{animation:none;width:auto}
+.gslide{position:relative;width:330px;height:205px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);flex:none;box-shadow:0 14px 30px -18px rgba(29,42,23,.35);background:var(--mist)}
+.gslide svg,.gslide img{width:100%;height:100%;display:block;object-fit:cover}
+.gslide figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;
+  font-family:var(--text);font-size:13px;font-weight:600;color:#fff;
+  background:linear-gradient(transparent,rgba(29,42,23,.88))}
+@keyframes gscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.gslide{width:260px;height:170px}}
+
+/* news header row with blog CTA */
+.sec-head--row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.btn--sm{padding:10px 20px;font-size:14px}
+
+/* FAQ: strictly monolingual — accent uses the CURRENT language face */
+#faq .sec-head .en{font-family:var(--text);font-weight:500}
+
+
+/* ---------- chat widget ---------- */
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:80;width:60px;height:56px;border-radius:50%;
+  background:var(--leaf);color:#fff;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 30px -8px rgba(29,42,23,.5);transition:transform .2s,background .2s}
+.chat-fab:hover{transform:translateY(-3px);background:var(--leaf-deep)}
+.chat-fab svg{width:26px;height:26px}
+.chat-fab .close-ic{display:none}
+body.chat-open .chat-fab .chat-ic{display:none}
+body.chat-open .chat-fab .close-ic{display:block}
+.chat-panel{position:fixed;right:22px;bottom:94px;z-index:80;width:min(380px,calc(100vw - 24px));
+  height:min(540px,calc(100vh - 130px));background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 30px 70px -20px rgba(29,42,23,.5);display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;transform:translateY(14px) scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}
+body.chat-open .chat-panel{opacity:1;transform:none;pointer-events:auto}
+.chat__head{background:var(--leaf);color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center;flex:none}
+.chat__head .cmark{width:36px;height:36px;flex:none}
+.chat__head b{font-family:var(--display);font-size:16px;display:block;line-height:1.2}
+.chat__head small{font-size:12px;color:#CFE0BC;font-family:var(--text);display:flex;align-items:center;gap:6px}
+.chat__head small i{width:7px;height:7px;border-radius:50%;background:var(--gold-soft);animation:pulse 1.6s infinite}
+.chat__msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.msg{max-width:84%;padding:10px 14px;border-radius:14px;font-family:var(--text);font-size:14px;line-height:1.55;white-space:pre-line}
+.msg.bot{background:var(--mist);color:var(--ink);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--leaf);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.typing{display:flex;gap:4px;padding:14px 16px}
+.msg.typing span{width:6px;height:6px;border-radius:50%;background:var(--olive);animation:blink 1s infinite}
+.msg.typing span:nth-child(2){animation-delay:.15s}
+.msg.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chat__chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 6px;border-top:1px solid var(--line);background:var(--card);flex:none}
+.chat__chips button{font-family:var(--text);font-size:12.5px;font-weight:600;color:var(--leaf-deep);
+  background:var(--mist);border:1px solid var(--line);border-radius:100px;padding:7px 12px;cursor:pointer;transition:.15s}
+.chat__chips button:hover{background:var(--gold-soft)}
+.chat__input{display:flex;gap:8px;padding:10px 14px 14px;background:var(--card);flex:none}
+.chat__input input{flex:1;font-family:var(--text);font-size:14px;padding:11px 15px;border:1.5px solid var(--line);
+  border-radius:100px;background:var(--paper)}
+.chat__input button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;transition:.15s}
+.chat__input button:hover{background:var(--gold-soft)}
+.chat__input button svg{width:19px;height:19px}
+@media(max-width:480px){.chat-fab{right:14px;bottom:14px}.chat-panel{right:12px;bottom:84px}}
+
+/* booth location selector */
+.khata__locbar{
+  display:flex;align-items:center;gap:9px;
+  padding:11px 24px;border-bottom:1px solid var(--line);
+  background:var(--mist);color:var(--leaf-deep);
+}
+.khata__locbar svg{width:17px;height:17px;flex:none;color:var(--leaf)}
+.khata__locbar select{
+  font-family:var(--text);font-weight:600;font-size:14px;color:var(--leaf-deep);
+  background:transparent;border:0;cursor:pointer;outline-offset:3px;max-width:100%;
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.khata__rows{min-height:296px}
+</style>
+</head>
+<body>
+<div class="site-head" id="siteHead">
+<!-- ticker (rows injected per language) -->
+<div class="ticker" aria-hidden="true"><div class="ticker__inner" id="tick"></div></div>
+
+<!-- nav -->
+<nav class="nav"><div class="wrap nav__row">
+  <a class="brand" href="#top" aria-label="Zaytoon Business Solutions — home">
+    <img class="brand__mark" src="data:image/webp;base64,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" alt="Zaytoon Business Solutions">
+  </a>
+  <div class="nav__links" id="navlinks">
+    <a href="#services" data-i18n="nav.services">Services</a>
+    <a href="#vdb" data-i18n="nav.vdb">VDB</a>
+    <a href="#udokta" data-i18n="nav.udokta">Entrepreneurs</a>
+    <a href="#team" data-i18n="nav.team">Team</a>
+    <a href="#news" data-i18n="nav.news">News</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <a class="btn btn--solid" href="#udokta" data-i18n="nav.cta">Get a booth</a>
+    <button class="lang" id="langBtn" aria-label="Switch language">
+      <span data-l="en" class="on">EN</span><span data-l="bn">বাং</span>
+    </button>
+  </div>
+  <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</div></nav>
+</div><!-- /site-head -->
+
+
+<!-- image scroller (swap the inline SVG scenes for real <img> photos anytime) -->
+<section class="gallery" aria-label="Zaytoon in pictures"><div class="gallery__track" id="gtrack">
+  <figure class="gslide"><svg viewBox="0 0 330 205"><rect width="330" height="205" fill="#E6E9D4"/><rect y="150" width="330" height="55" fill="#CBD3AE"/><rect x="95" y="70" width="140" height="85" fill="#FCFBF3" stroke="#1D2A17" stroke-width="3"/><path d="M85 74 165 32l80 42" fill="#3E5A2C" stroke="#1D2A17" stroke-width="3"/><rect x="118" y="95" width="40" height="60" fill="#3E5A2C"/><rect x="172" y="95" width="42" height="28" rx="3" fill="#1D2A17"/><rect x="176" y="99" width="34" height="20" fill="#8FBF6B"/><circle cx="272" cy="42" r="16" fill="#C9A227"/></svg><figcaption data-i18n="g1.c">A Village Digital Booth</figcaption></figure>
+  <figure class="gslide"><svg viewBox="0 0 330 205"><rect width="330" height="205" fill="#3E5A2C"/><circle cx="90" cy="90" r="46" fill="none" stroke="#CFE0BC" stroke-width="3"/><path d="M52 78h76M52 102h76M90 44c-13 13-19 29-19 46s6 33 19 46c13-13 19-29 19-46s-6-33-19-46Z" stroke="#CFE0BC" stroke-width="3" fill="none"/><path d="M150 90h84" stroke="#C9A227" stroke-width="5" stroke-linecap="round"/><path d="M222 76l16 14-16 14" stroke="#C9A227" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="248" y="62" width="48" height="58" rx="6" fill="#FCFBF3"/><text x="272" y="99" text-anchor="middle" font-size="26" font-weight="700" fill="#3E5A2C">৳</text></svg><figcaption data-i18n="g2.c">Remittance in minutes</figcaption></figure>
+  <figure class="gslide"><svg viewBox="0 0 330 205"><rect width="330" height="205" fill="#F5F4E7"/><rect y="140" width="330" height="65" fill="#E6E9D4"/><rect x="60" y="115" width="210" height="14" fill="#71823B"/><rect x="70" y="129" width="10" height="48" fill="#5B692F"/><rect x="250" y="129" width="10" height="48" fill="#5B692F"/><circle cx="165" cy="70" r="22" fill="#C98E5A"/><path d="M140 66c0-20 50-20 50 0v14c0 6-50 6-50 0Z" fill="#3E5A2C"/><rect x="143" y="92" width="44" height="34" rx="8" fill="#71823B"/><rect x="190" y="98" width="34" height="22" rx="3" fill="#1D2A17"/><rect x="193" y="101" width="28" height="16" fill="#8FBF6B"/></svg><figcaption data-i18n="g3.c">Women-led booths</figcaption></figure>
+  <figure class="gslide"><svg viewBox="0 0 330 205"><rect width="330" height="205" fill="#E6E9D4"/><rect x="40" y="60" width="110" height="110" rx="8" fill="#FCFBF3" stroke="#1D2A17" stroke-width="3"/><rect x="58" y="78" width="28" height="28" fill="#1D2A17"/><rect x="106" y="78" width="28" height="28" fill="#1D2A17"/><rect x="58" y="126" width="28" height="28" fill="#1D2A17"/><path d="M106 126h12v12h-12zM122 142h12v12h-12z" fill="#1D2A17"/><path d="M210 120c0 22 46 22 46 0v-26h-46Z" fill="#FCFBF3" stroke="#1D2A17" stroke-width="3"/><path d="M256 100c14 0 14 22 0 24" fill="none" stroke="#1D2A17" stroke-width="3"/><path d="M218 80c0-8 8-8 8-14M232 80c0-8 8-8 8-14" stroke="#71823B" stroke-width="3" fill="none" stroke-linecap="round"/></svg><figcaption data-i18n="g4.c">Bangla QR at every shop</figcaption></figure>
+  <figure class="gslide"><svg viewBox="0 0 330 205"><rect width="330" height="205" fill="#CFE0BC"/><circle cx="270" cy="45" r="24" fill="#C9A227"/><path d="M0 205V120c40-14 80-14 110 0s70 14 110 0 80-14 110 0v85Z" fill="#71823B"/><path d="M0 205v-55c40-12 80-12 110 0s70 12 110 0 80-12 110 0v55Z" fill="#3E5A2C"/><path d="M30 150v20M60 146v20M90 150v20M240 146v20M270 150v20M300 146v20" stroke="#CFE0BC" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="g5.c">Serving 15 districts</figcaption></figure>
+  <figure class="gslide"><svg viewBox="0 0 330 205"><rect width="330" height="205" fill="#F5F4E7"/><rect x="70" y="45" width="190" height="115" rx="10" fill="#1D2A17"/><rect x="80" y="55" width="170" height="95" rx="5" fill="#FCFBF3"/><circle cx="140" cy="92" r="17" fill="#C98E5A"/><path d="M118 132c0-20 44-20 44 0" fill="#FCFBF3" stroke="#3E5A2C" stroke-width="4"/><path d="M180 96h12l7-14 10 28 7-14h14" stroke="#3E5A2C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="140" y="165" width="50" height="10" fill="#71823B"/></svg><figcaption data-i18n="g6.c">A doctor at the booth</figcaption></figure>
+</div></section>
+
+<!-- HERO -->
+<header class="hero" id="top"><div class="wrap hero__grid">
+  <div>
+    <span class="eyebrow" data-i18n="hero.eyebrow">Bangladesh's first Village Digital Booth network</span>
+    <h1 data-i18n-html="hero.h1">Bringing <em>banking<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C60 2 150 2 296 7" stroke="#C9A227" stroke-width="5" fill="none" stroke-linecap="round"/></svg></em> to every village doorstep</h1>
+    <p class="hero__en" data-i18n="hero.accent">গ্রামের দুয়ারে ব্যাংকিং — সবার জন্য, সব গ্রামে।</p>
+    <p class="hero__sub" data-i18n="hero.sub">Savings, loans, remittance, bill payments and telemedicine — secure digital financial services through the Village Digital Booth, right in your own village.</p>
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#udokta" data-i18n="cta.entrepreneur">Become an entrepreneur</a>
+      <a class="btn btn--ghost" href="#services" data-i18n="cta.services">Explore services</a>
+    </div>
+    <div class="hero__partners">
+      <p data-i18n="hero.partners">Trusted partners</p>
+      <div class="plogos">
+        <span>MTB</span><span>Upay</span><span>a2i</span><span>Ekpay</span><span>PBIL</span><span>Grameen Digital Health</span>
+      </div>
+    </div>
+  </div>
+  <div class="khata">
+    <svg class="khata__leafbg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M100 10C55 55 40 100 55 150c12 32 35 42 45 42s33-10 45-42c15-50 0-95-45-140Z" stroke="#3E5A2C" stroke-width="3"/>
+      <path d="M100 10v182" stroke="#3E5A2C" stroke-width="2.5"/>
+      <path d="M100 60c-18 8-30 20-34 34M100 60c18 8 30 20 34 34M100 105c-16 7-27 18-31 30M100 105c16 7 27 18 31 30" stroke="#3E5A2C" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="khata__card" role="img" aria-label="A Village Digital Booth's daily ledger showing live transactions">
+      <div class="khata__head">
+        <h3><span data-i18n="khata.title">Village Digital Booth</span><small data-i18n="khata.small">Daily khata — today</small></h3>
+        <span class="khata__live"><i></i>LIVE</span>
+      </div>
+      <div class="khata__locbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg>
+        <label for="boothSel" class="sr" data-i18n="khata.loclabel">Booth location</label>
+        <select id="boothSel" aria-label="Select booth location"></select>
+      </div>
+      <div class="khata__rows" id="krows"></div>
+      <div class="khata__stamp" data-i18n-html="khata.stamp">ZAYTOON<br>VERIFIED<br>BOOTH</div>
+      <div class="khata__foot"><span data-i18n="khata.total">Today's total transactions</span><b id="ktotal">৳ 0</b></div>
+    </div>
+  </div>
+</div></header>
+
+<!-- stats -->
+<div class="stats"><div class="wrap stats__grid">
+  <div class="stat rv"><b data-count="15"><span class="v">0</span></b><span data-i18n="stats.districts">districts in operation</span></div>
+  <div class="stat rv"><b data-count="206700"><span class="v">0</span>+</b><span data-i18n="stats.customers">customers served</span></div>
+  <div class="stat rv"><b data-count="900"><span class="v">0</span></b><span data-i18n="stats.women">women trained</span></div>
+  <div class="stat rv"><b data-count="10"><span class="v">0</span>%</b><span data-i18n="stats.agents">women agents</span></div>
+</div></div>
+
+<!-- SERVICES -->
+<section class="svc" id="services"><div class="wrap">
+  <div class="sec-head rv">
+    <h2 data-i18n-html="svc.h2">Every financial service, <span>one booth</span></h2>
+    <p class="en" data-i18n="svc.accent">এক বুথে সব আর্থিক সেবা</p>
+    <p class="lead" data-i18n="svc.lead">A partner bank's licence and Zaytoon's technology — together, every VDB is a complete financial service centre.</p>
+  </div>
+  <div class="svc__grid">
+    <div class="scard rv">
+      <div class="scard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M8 3v4M16 3v4"/></svg></div>
+      <h3 data-i18n="s1.t">Agent Banking</h3><p class="en" data-i18n="s1.a">এজেন্ট ব্যাংকিং</p>
+      <p data-i18n="s1.d">A real account with our partner bank — deposits, withdrawals, transfers and statements, verified by fingerprint, in your own village.</p>
+    </div>
+    <div class="scard rv">
+      <span class="tag">Core</span>
+      <div class="scard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M22 2 12 12M16 2h6v6"/></svg></div>
+      <h3 data-i18n="s2.t">Foreign Remittance</h3><p class="en" data-i18n="s2.a">বৈদেশিক রেমিট্যান্স</p>
+      <p data-i18n="s2.d">Hard-earned money from abroad reaches the family in minutes — through banking channels, with the government incentive included.</p>
+    </div>
+    <div class="scard rv">
+      <div class="scard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M7 8c0-2 2.2-3 5-3s5 1 5 3-2 3-5 3-5 1-5 3 2.2 3 5 3 5-1 5-3"/></svg></div>
+      <h3 data-i18n="s3.t">Payment Aggregation</h3><p class="en" data-i18n="s3.a">পেমেন্ট এগ্রিগেটর · বাংলা QR</p>
+      <p data-i18n="s3.d">One Bangla QR at the shop accepts payment from any bank or MFS app, with transparent end-of-day settlement.</p>
+    </div>
+    <div class="scard rv">
+      <div class="scard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 9v12h16V9l-8-6Z"/><path d="M9 21v-6h6v6"/></svg></div>
+      <h3 data-i18n="s4.t">CMSME &amp; Agri Loans</h3><p class="en" data-i18n="s4.a">সিএমএসএমই ও কৃষি ঋণ</p>
+      <p data-i18n="s4.d">Simple-term loans for farmers and micro-entrepreneurs — application to disbursement, the whole journey from the booth.</p>
+    </div>
+    <div class="scard rv">
+      <div class="scard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4zM4 10h16"/><circle cx="9" cy="14.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+      <h3 data-i18n="s5.t">Bills &amp; Govt. Payments</h3><p class="en" data-i18n="s5.a">বিল ও সরকারি পেমেন্ট · একপে</p>
+      <p data-i18n="s5.d">Electricity, gas, water, school fees — every bill in one place through Ekpay, without the queue.</p>
+    </div>
+    <div class="scard rv">
+      <div class="scard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-9.5-9A5.6 5.6 0 0 1 12 6a5.6 5.6 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9Z"/><path d="M8 12h2.2l1.3-2.6 1.8 4.4 1.2-1.8H16"/></svg></div>
+      <h3 data-i18n="s6.t">Telemedicine &amp; Health</h3><p class="en" data-i18n="s6.a">টেলিমেডিসিন ও স্বাস্থ্যসেবা</p>
+      <p data-i18n="s6.d">With Grameen Digital Healthcare — doctor consultations, prescriptions and health records, right from the booth.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- VDB -->
+<section id="vdb"><div class="wrap">
+  <div class="sec-head rv">
+    <h2 data-i18n-html="vdb.h2">How the Village Digital Booth <span>works</span></h2>
+    <p class="en" data-i18n="vdb.accent">ভিলেজ ডিজিটাল বুথ যেভাবে কাজ করে</p>
+  </div>
+  <div class="vdb__grid">
+    <div class="booth-art rv" aria-hidden="true">
+      <svg viewBox="0 0 460 360" fill="none">
+        <ellipse cx="230" cy="330" rx="200" ry="18" fill="#E6E9D4"/>
+        <rect x="110" y="130" width="240" height="180" rx="8" fill="#FCFBF3" stroke="#1D2A17" stroke-width="3"/>
+        <path d="M90 138 230 58l140 80" stroke="#1D2A17" stroke-width="3" fill="#3E5A2C"/>
+        <path d="M90 138h280" stroke="#1D2A17" stroke-width="3"/>
+        <path d="M110 100h240" stroke="#71823B" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+        <rect x="145" y="175" width="80" height="135" rx="4" fill="#3E5A2C"/>
+        <rect x="152" y="182" width="66" height="80" rx="3" fill="#CFE0BC"/>
+        <circle cx="212" cy="285" r="4" fill="#C9A227"/>
+        <rect x="252" y="180" width="72" height="52" rx="5" fill="#1D2A17"/>
+        <rect x="258" y="186" width="60" height="40" rx="3" fill="#8FBF6B"/>
+        <path d="M264 206h12v-8h8v14h10v-20h8" stroke="#1D2A17" stroke-width="2.5" fill="none"/>
+        <rect x="252" y="244" width="72" height="46" rx="5" fill="#FCFBF3" stroke="#1D2A17" stroke-width="2.5"/>
+        <rect x="260" y="252" width="26" height="26" rx="3" fill="#1D2A17"/>
+        <rect x="264" y="256" width="7" height="7" fill="#FCFBF3"/><rect x="275" y="256" width="7" height="7" fill="#FCFBF3"/>
+        <rect x="264" y="267" width="7" height="7" fill="#FCFBF3"/><rect x="275" y="267" width="7" height="7" fill="#FCFBF3"/>
+        <text x="292" y="270" font-family="Noto Serif Bengali" font-size="13" fill="#3E5A2C" font-weight="700">QR</text>
+        <text x="230" y="88" text-anchor="middle" font-family="Noto Serif Bengali" font-size="17" fill="#FCFBF3" font-weight="700" data-i18n="vdb.sign">Village Digital Booth</text>
+        <path d="M395 250c-25 3-38 18-40 40 22-2 37-16 40-40Z" fill="#71823B"/>
+        <path d="M62 240c25 3 38 18 40 40-22-2-37-16-40-40Z" fill="#71823B"/>
+        <circle cx="392" cy="222" r="9" fill="#C9A227"/>
+      </svg>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="step__n" data-i18n="n.1">1</div><div><h4 data-i18n="st1.t">Select and train the entrepreneur</h4><p data-i18n="st1.d">Educated local youth are selected as entrepreneurs and trained hands-on in banking, technology and customer service.</p></div></div>
+      <div class="step rv"><div class="step__n" data-i18n="n.2">2</div><div><h4 data-i18n="st2.t">Set up the booth, connect the bank</h4><p data-i18n="st2.d">The booth opens at the village market with a secure, biometric-enabled connection to the partner bank's core system.</p></div></div>
+      <div class="step rv"><div class="step__n" data-i18n="n.3">3</div><div><h4 data-i18n="st3.t">Serve at the doorstep</h4><p data-i18n="st3.d">From account opening to remittance withdrawal — every transaction is instant, receipted, and recorded in the bank's own books.</p></div></div>
+      <div class="step rv"><div class="step__n" data-i18n="n.4">4</div><div><h4 data-i18n="st4.t">Earn a sustainable commission</h4><p data-i18n="st4.d">The entrepreneur earns a commission on every service — a dignified, steady, inheritable livelihood without leaving the village.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- উদ্যোক্তা -->
+<section class="udk" id="udokta"><div class="wrap">
+  <div class="sec-head rv">
+    <h2 data-i18n-html="udk.h2">Become <span>your village's banker</span></h2>
+    <p class="en" data-i18n="udk.accent">আপনার গ্রামের ব্যাংকার হোন</p>
+  </div>
+  <div class="udk__grid">
+    <div class="udk__points">
+      <div class="upoint rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b data-i18n="u1.t">A lifetime appointment, inheritable</b><p data-i18n="u1.d">Once appointed, the role is for life — and transferable to a qualified heir.</p></div></div>
+      <div class="upoint rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b data-i18n="u2.t">Multiple income streams</b><p data-i18n="u2.d">Banking commission, remittance, bill payments, telemedicine — several earnings from one booth.</p></div></div>
+      <div class="upoint rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b data-i18n="u3.t">Priority for women entrepreneurs</b><p data-i18n="u3.d">900 women already trained; the goal is at least one women-run booth in every union.</p></div></div>
+      <div class="upoint rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b data-i18n="u4.t">Full technical support from Zaytoon</b><p data-i18n="u4.d">Software, devices, training and a helpline — the business is yours, the technology is our responsibility.</p></div></div>
+    </div>
+    <div class="udk__card rv">
+      <h3 data-i18n="uc.h3">What it takes to become one</h3>
+      <p class="en" data-i18n="uc.accent">উদ্যোক্তা হতে যা লাগবে</p>
+      <div class="req"><span data-i18n="r1.k">Initial investment (float)</span><b data-i18n="r1.v">৳ 500,000</b></div>
+      <div class="req"><span data-i18n="r2.k">Education</span><b data-i18n="r2.v">HSC minimum</b></div>
+      <div class="req"><span data-i18n="r3.k">Booth location</span><b data-i18n="r3.v">Shop near the market</b></div>
+      <div class="req"><span data-i18n="r4.k">Tenure</span><b data-i18n="r4.v">Lifetime + inheritance</b></div>
+      <a class="btn btn--gold" id="applyBtn" href="mailto:info@zaytoon.com.bd?subject=VDB Entrepreneur Application" style="width:100%;justify-content:center" data-i18n="uc.apply">Apply now</a>
+      <p style="font-family:var(--text);font-size:12.5px;color:#6B7660;margin-top:14px;text-align:center" data-i18n="uc.note">Our team will contact you within 7 working days</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- TEAM -->
+<section id="team"><div class="wrap">
+  <div class="sec-head rv">
+    <h2 data-i18n-html="team.h2">The people <span>leading it</span></h2>
+    <p class="en" data-i18n="team.accent">নেতৃত্বে যাঁরা — বাংলাদেশে এজেন্ট ব্যাংকিংয়ের পথিকৃৎ</p>
+  </div>
+  <div class="team__grid">
+    <div class="tcard lead rv"><div class="tcard__av">MA</div><h4>Md. Arfan Ali</h4><span>Chairman</span></div>
+    <div class="tcard rv"><div class="tcard__av">AH</div><h4>Akber Hossain</h4><span>Managing Director</span></div>
+    <div class="tcard rv"><div class="tcard__av">SK</div><h4>Shamim Ara Khanom</h4><span>Director</span></div>
+    <div class="tcard rv"><div class="tcard__av">RS</div><h4>Md. Rezwan Shahidi</h4><span>Director</span></div>
+    <div class="tcard rv"><div class="tcard__av">SI</div><h4>Sajid Israq</h4><span>Director</span></div>
+    <div class="tcard rv"><div class="tcard__av">SB</div><h4>Sabit Israr</h4><span>Director</span></div>
+    <div class="tcard rv"><div class="tcard__av">TA</div><h4>Tasmiah Tabassum Ali</h4><span>Director</span></div>
+    <div class="tcard rv" style="display:flex;flex-direction:column;justify-content:center;background:var(--mist)">
+      <h4 style="font-family:var(--display);font-size:17px" data-i18n="team.join">Work with us</h4>
+      <a href="mailto:career@zaytoon.com.bd" style="color:var(--leaf);font-weight:600;margin-top:8px;font-size:14px">career@zaytoon.com.bd →</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- NEWS -->
+<section class="news" id="news"><div class="wrap">
+  <div class="sec-head sec-head--row rv" style="max-width:none">
+    <div>
+      <h2 data-i18n-html="news.h2">News &amp; <span>blog</span></h2>
+      <p class="en" data-i18n="news.accent">সংবাদ ও ব্লগ</p>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="https://zaytoon.com.bd/blog" data-i18n="news.readall">Read the latest news</a>
+  </div>
+  <div class="news__grid">
+    <article class="ncard rv">
+      <time data-i18n="n1.k">Partnership</time>
+      <h3 data-i18n="n1.t">Agreement with Mutual Trust Bank to expand agent banking services</h3>
+      <a href="#"><span data-i18n="news.more">Read more</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </article>
+    <article class="ncard rv">
+      <time data-i18n="n2.k">Women's empowerment</time>
+      <h3 data-i18n="n2.t">900 women trained in digital financial services — targeting a woman entrepreneur in every union</h3>
+      <a href="#"><span data-i18n="news.more">Read more</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </article>
+    <article class="ncard rv">
+      <time data-i18n="n3.k">Expansion</time>
+      <h3 data-i18n="n3.t">Village Digital Booths in 15 districts — past the milestone of 200,000 customers</h3>
+      <a href="#"><span data-i18n="news.more">Read more</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </article>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+  <div class="sec-head rv">
+    <h2 data-i18n-html="faq.h2">Common <span>questions</span></h2>
+    <p class="en" data-i18n="faq.accent">সাধারণ প্রশ্নোত্তর</p>
+  </div>
+  <div class="faq__list">
+    <div class="faq__item rv">
+      <button class="faq__q" aria-expanded="false"><span data-i18n="f1.q">What is a Village Digital Booth (VDB)?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq__a"><p data-i18n="f1.a">A VDB is a village-level digital service centre where a trained local entrepreneur provides banking, remittance, bill payment and telemedicine services on behalf of a partner bank — fully technology-driven and secure.</p></div>
+    </div>
+    <div class="faq__item rv">
+      <button class="faq__q" aria-expanded="false"><span data-i18n="f2.q">How much does an entrepreneur invest?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq__a"><p data-i18n="f2.a">An entrepreneur initially invests about ৳500,000 as float — the working capital that runs day-to-day transactions. In return, every service earns a commission.</p></div>
+    </div>
+    <div class="faq__item rv">
+      <button class="faq__q" aria-expanded="false"><span data-i18n="f3.q">Is the appointment permanent? Can family take over?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq__a"><p data-i18n="f3.a">Yes. The appointment is for life and transferable by inheritance — a qualified heir can take over the booth. It is a business across generations.</p></div>
+    </div>
+    <div class="faq__item rv">
+      <button class="faq__q" aria-expanded="false"><span data-i18n="f4.q">Can I get a loan from the booth?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq__a"><p data-i18n="f4.a">Yes. Agricultural, micro and CMSME loan applications, document submission and installment payments can all be completed at the booth; the partner bank approves the loan.</p></div>
+    </div>
+    <div class="faq__item rv">
+      <button class="faq__q" aria-expanded="false"><span data-i18n="f5.q">Is my money safe?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq__a"><p data-i18n="f5.a">Every transaction is recorded directly in the partner bank's core system — you get an instant SMS and a printed receipt. Your money stays in the bank's custody, not at the booth.</p></div>
+    </div>
+    <div class="faq__item rv">
+      <button class="faq__q" aria-expanded="false"><span data-i18n="f6.q">How do I use the telemedicine service?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq__a"><p data-i18n="f6.a">In partnership with Grameen Digital Healthcare, you can consult an experienced doctor over video right at the booth — with the prescription printed and handed to you.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- FOOTER CTA -->
+<section class="fcta">
+  <svg class="olive-line ol-l" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M20 180C80 120 120 70 180 20M60 140c20-4 34-14 42-30M100 100c20-4 34-14 42-30M140 60c16-3 27-11 34-24" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+  <svg class="olive-line ol-r" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M20 180C80 120 120 70 180 20M60 140c20-4 34-14 42-30M100 100c20-4 34-14 42-30M140 60c16-3 27-11 34-24" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+  <div class="wrap rv">
+    <h2 data-i18n="fcta.h2">One booth in every village of Bangladesh — join the journey</h2>
+    <p data-i18n="fcta.accent">দেশের প্রতিটি গ্রামে একটি করে বুথ — এই যাত্রায় আপনিও আসুন</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn--gold" href="#udokta" data-i18n="cta.entrepreneur">Become an entrepreneur</a>
+      <a class="btn" style="border:1.5px solid rgba(255,255,255,.55);color:#fff" href="mailto:info@zaytoon.com.bd" data-i18n="cta.partner">Partner with us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer><div class="wrap">
+  <div class="foot__grid">
+    <div class="foot__brand">
+      <div class="brand" style="color:#fff">
+        <span class="brand__logowrap"><img class="brand__mark" src="data:image/webp;base64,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" alt="Zaytoon Business Solutions"></span>
+      </div>
+      <p data-i18n="foot.tag">Digital financial services for the villagers, the unbanked — for everyone.</p>
+      <div class="foot__soc">
+        <a href="https://www.facebook.com/zaytoonbd" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1Z"/></svg></a>
+        <a href="https://www.linkedin.com/company/zaytoonbd" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.5H3.8V20h2.7V8.5ZM5.1 7.3a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2ZM20.2 20h-2.7v-5.6c0-3.4-4-3.1-4 0V20H10.8V8.5h2.7V10c1.3-2.3 6.7-2.5 6.7 2.3V20Z"/></svg></a>
+      </div>
+    </div>
+    <div><h5 data-i18n="foot.services">Services</h5><ul>
+      <li><a href="#services" data-i18n="foot.l1">Agent banking</a></li>
+      <li><a href="#services" data-i18n="foot.l2">Remittance</a></li>
+      <li><a href="#services" data-i18n="foot.l3">Bangla QR</a></li>
+      <li><a href="#services" data-i18n="foot.l4">Loans</a></li>
+    </ul></div>
+    <div><h5 data-i18n="foot.company">Company</h5><ul>
+      <li><a href="#team" data-i18n="foot.c1">Leadership</a></li>
+      <li><a href="#news" data-i18n="foot.c2">News</a></li>
+      <li><a href="#udokta" data-i18n="foot.c3">Entrepreneur program</a></li>
+      <li><a href="#faq" data-i18n="foot.c4">FAQ</a></li>
+    </ul></div>
+    <div><h5 data-i18n="foot.contact">Contact</h5><ul>
+      <li><a href="mailto:info@zaytoon.com.bd">info@zaytoon.com.bd</a></li>
+      <li data-i18n="foot.addr">Gulshan, Dhaka, Bangladesh</li>
+    </ul></div>
+  </div>
+  <div class="foot__bar">
+    <span data-i18n="foot.copy">© 2026 Zaytoon Business Solutions Ltd. — all rights reserved</span>
+    <span>Demo design · built for development handoff</span>
+  </div>
+</div></footer>
+
+
+<!-- chat widget -->
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Zaytoon support chat">
+  <div class="chat__head">
+    <svg class="cmark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <circle cx="22" cy="22" r="21" fill="#2C4220"/>
+      <path d="M22 8c-6.5 6-9.5 12-7.3 19.5C16.5 33 20.5 35 22 35s5.5-2 7.3-7.5C31.5 20 28.5 14 22 8Z" fill="#71823B"/>
+      <ellipse cx="22" cy="25" rx="3.8" ry="5.2" fill="#C9A227"/>
+    </svg>
+    <div><b data-i18n="chat.title">Zaytoon Support</b>
+    <small><i></i><span data-i18n="chat.sub">Usually replies instantly</span></small></div>
+  </div>
+  <div class="chat__msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="chat__chips" id="chatChips">
+    <button data-a="f1.a" data-i18n="chat.c1">What is a VDB?</button>
+    <button data-a="f2.a" data-i18n="chat.c2">How much to invest?</button>
+    <button data-a="f5.a" data-i18n="chat.c3">Is my money safe?</button>
+    <button data-a="chat.contact" data-i18n="chat.c4">Talk to a human</button>
+  </div>
+  <form class="chat__input" id="chatForm">
+    <input id="chatInput" type="text" autocomplete="off" placeholder="Type your question…" aria-label="Your message">
+    <button type="submit" aria-label="Send">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 21 3l-7.5 18-2.7-7.8L3 11.5Z" stroke-linejoin="round"/></svg>
+    </button>
+  </form>
+</div>
+<button class="chat-fab" id="chatFab" aria-label="Open support chat" aria-expanded="false">
+  <svg class="chat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a8 8 0 0 1-8 8H5.5L3 22.5V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z" stroke-linejoin="round"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6" stroke-linecap="round"/></svg>
+  <svg class="close-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+</button>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $  = s => document.querySelector(s);
+
+/* ================= I18N DICTIONARY ================= */
+const UL = '<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C60 2 150 2 296 7" stroke="#C9A227" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+const I18N = {
+en: {
+  title:'Zaytoon Business Solutions — Banking at the Village Doorstep',
+  meta:'Zaytoon Business Solutions — digital financial services in every village of Bangladesh through the Village Digital Booth.',
+  ticker:['Serving 15 districts','<b>206,700+</b> customers served','<b>900</b> women trained','Strategic partners — MTB · Upay · a2i · Ekpay','Village Digital Booth — first in Bangladesh'],
+  'nav.services':'Services','nav.vdb':'VDB','nav.udokta':'Entrepreneurs','nav.team':'Team','nav.news':'News','nav.faq':'FAQ','nav.cta':'Get a booth',
+  'hero.eyebrow':"Bangladesh's first Village Digital Booth network",
+  'hero.h1':`Bringing <em>banking${UL}</em> to every village doorstep`,
+  'hero.accent':'গ্রামের দুয়ারে ব্যাংকিং — সবার জন্য, সব গ্রামে।',
+  'hero.sub':'Savings, loans, remittance, bill payments and telemedicine — secure digital financial services through the Village Digital Booth, right in your own village.',
+  'cta.entrepreneur':'Become an entrepreneur','cta.services':'Explore services','cta.partner':'Partner with us',
+  'hero.partners':'Trusted partners',
+  'khata.title':'Village Digital Booth','khata.small':'Daily khata — today','khata.loclabel':'Booth location',
+  'khata.stamp':'ZAYTOON<br>VERIFIED<br>BOOTH','khata.total':"Today's total transactions",
+  'stats.districts':'districts in operation','stats.customers':'customers served','stats.women':'women trained','stats.agents':'women agents',
+  'svc.h2':'Every financial service, <span>one booth</span>','svc.accent':'এক বুথে সব আর্থিক সেবা',
+  'svc.lead':"A partner bank's licence and Zaytoon's technology — together, every VDB is a complete financial service centre.",
+  's1.t':'Agent Banking','s1.a':'এজেন্ট ব্যাংকিং','s1.d':'A real account with our partner bank — deposits, withdrawals, transfers and statements, verified by fingerprint, in your own village.',
+  's2.t':'Foreign Remittance','s2.a':'বৈদেশিক রেমিট্যান্স','s2.d':'Hard-earned money from abroad reaches the family in minutes — through banking channels, with the government incentive included.',
+  's3.t':'Payment Aggregation','s3.a':'পেমেন্ট এগ্রিগেটর · বাংলা QR','s3.d':'One Bangla QR at the shop accepts payment from any bank or MFS app, with transparent end-of-day settlement.',
+  's4.t':'CMSME & Agri Loans','s4.a':'সিএমএসএমই ও কৃষি ঋণ','s4.d':'Simple-term loans for farmers and micro-entrepreneurs — application to disbursement, the whole journey from the booth.',
+  's5.t':'Bills & Govt. Payments','s5.a':'বিল ও সরকারি পেমেন্ট · একপে','s5.d':'Electricity, gas, water, school fees — every bill in one place through Ekpay, without the queue.',
+  's6.t':'Telemedicine & Health','s6.a':'টেলিমেডিসিন ও স্বাস্থ্যসেবা','s6.d':'With Grameen Digital Healthcare — doctor consultations, prescriptions and health records, right from the booth.',
+  'vdb.h2':'How the Village Digital Booth <span>works</span>','vdb.accent':'ভিলেজ ডিজিটাল বুথ যেভাবে কাজ করে','vdb.sign':'Village Digital Booth',
+  'n.1':'1','n.2':'2','n.3':'3','n.4':'4',
+  'st1.t':'Select and train the entrepreneur','st1.d':'Educated local youth are selected as entrepreneurs and trained hands-on in banking, technology and customer service.',
+  'st2.t':'Set up the booth, connect the bank','st2.d':"The booth opens at the village market with a secure, biometric-enabled connection to the partner bank's core system.",
+  'st3.t':'Serve at the doorstep','st3.d':"From account opening to remittance withdrawal — every transaction is instant, receipted, and recorded in the bank's own books.",
+  'st4.t':'Earn a sustainable commission','st4.d':'The entrepreneur earns a commission on every service — a dignified, steady, inheritable livelihood without leaving the village.',
+  'udk.h2':"Become <span>your village's banker</span>",'udk.accent':'আপনার গ্রামের ব্যাংকার হোন',
+  'u1.t':'A lifetime appointment, inheritable','u1.d':'Once appointed, the role is for life — and transferable to a qualified heir.',
+  'u2.t':'Multiple income streams','u2.d':'Banking commission, remittance, bill payments, telemedicine — several earnings from one booth.',
+  'u3.t':'Priority for women entrepreneurs','u3.d':'900 women already trained; the goal is at least one women-run booth in every union.',
+  'u4.t':'Full technical support from Zaytoon','u4.d':'Software, devices, training and a helpline — the business is yours, the technology is our responsibility.',
+  'uc.h3':'What it takes to become one','uc.accent':'উদ্যোক্তা হতে যা লাগবে',
+  'r1.k':'Initial investment (float)','r1.v':'৳ 500,000','r2.k':'Education','r2.v':'HSC minimum',
+  'r3.k':'Booth location','r3.v':'Shop near the market','r4.k':'Tenure','r4.v':'Lifetime + inheritance',
+  'uc.apply':'Apply now','uc.note':'Our team will contact you within 7 working days',
+  'team.h2':'The people <span>leading it</span>','team.accent':'নেতৃত্বে যাঁরা — বাংলাদেশে এজেন্ট ব্যাংকিংয়ের পথিকৃৎ','team.join':'Work with us',
+  'news.h2':'News & <span>blog</span>','news.accent':'সংবাদ ও ব্লগ','news.more':'Read more',
+  'n1.k':'Partnership','n1.t':'Agreement with Mutual Trust Bank to expand agent banking services',
+  'n2.k':"Women's empowerment",'n2.t':'900 women trained in digital financial services — targeting a woman entrepreneur in every union',
+  'n3.k':'Expansion','n3.t':'Village Digital Booths in 15 districts — past the milestone of 200,000 customers',
+  'faq.h2':'Common <span>questions</span>','faq.accent':'Everything about the booth, answered simply.',
+  'f1.q':'What is a Village Digital Booth (VDB)?','f1.a':'A VDB is a village-level digital service centre where a trained local entrepreneur provides banking, remittance, bill payment and telemedicine services on behalf of a partner bank — fully technology-driven and secure.',
+  'f2.q':'How much does an entrepreneur invest?','f2.a':'An entrepreneur initially invests about ৳500,000 as float — the working capital that runs day-to-day transactions. In return, every service earns a commission.',
+  'f3.q':'Is the appointment permanent? Can family take over?','f3.a':'Yes. The appointment is for life and transferable by inheritance — a qualified heir can take over the booth. It is a business across generations.',
+  'f4.q':'Can I get a loan from the booth?','f4.a':'Yes. Agricultural, micro and CMSME loan applications, document submission and installment payments can all be completed at the booth; the partner bank approves the loan.',
+  'f5.q':'Is my money safe?','f5.a':"Every transaction is recorded directly in the partner bank's core system — you get an instant SMS and a printed receipt. Your money stays in the bank's custody, not at the booth.",
+  'f6.q':'How do I use the telemedicine service?','f6.a':'In partnership with Grameen Digital Healthcare, you can consult an experienced doctor over video right at the booth — with the prescription printed and handed to you.',
+  'fcta.h2':'One booth in every village of Bangladesh — join the journey',
+  'fcta.accent':'দেশের প্রতিটি গ্রামে একটি করে বুথ — এই যাত্রায় আপনিও আসুন',
+  'foot.tag':'Digital financial services for the villagers, the unbanked — for everyone.',
+  'foot.services':'Services','foot.l1':'Agent banking','foot.l2':'Remittance','foot.l3':'Bangla QR','foot.l4':'Loans',
+  'foot.company':'Company','foot.c1':'Leadership','foot.c2':'News','foot.c3':'Entrepreneur program','foot.c4':'FAQ',
+  'foot.contact':'Contact','foot.addr':'Gulshan, Dhaka, Bangladesh',
+  'foot.copy':'© 2026 Zaytoon Business Solutions Ltd. — all rights reserved',
+  'g1.c':'A Village Digital Booth','g2.c':'Remittance in minutes','g3.c':'Women-led booths',
+  'g4.c':'Bangla QR at every shop','g5.c':'Serving 15 districts','g6.c':'A doctor at the booth',
+  'news.readall':'Read the latest news',
+  'chat.title':'Zaytoon Support','chat.sub':'Usually replies instantly',
+  'chat.hello':"Assalamu alaikum! I'm the Zaytoon assistant. Ask me about the Village Digital Booth, becoming an entrepreneur, loans, or how your money stays safe.",
+  'chat.c1':'What is a VDB?','chat.c2':'How much to invest?','chat.c3':'Is my money safe?','chat.c4':'Talk to a human',
+  'chat.ph':'Type your question…',
+  'chat.contact':'Of course — write to info@zaytoon.com.bd and a teammate will reach out within a working day. You can also apply directly from the Entrepreneurs section above.',
+  'chat.fallback':"I don't have that answer yet. Email info@zaytoon.com.bd — our team will help within a day. Meanwhile, the FAQ section below may have what you need.",
+  mailto:'mailto:info@zaytoon.com.bd?subject=VDB Entrepreneur Application'
+},
+bn: {
+  title:'Zaytoon Business Solutions — গ্রামের দুয়ারে ব্যাংকিং',
+  meta:'জয়তুন বিজনেস সলিউশনস — ভিলেজ ডিজিটাল বুথের মাধ্যমে দেশের প্রতিটি গ্রামে ডিজিটাল আর্থিক সেবা।',
+  ticker:['১৫টি জেলায় সেবা চালু','<b>২,০৬,৭০০+</b> গ্রাহক সেবা পেয়েছেন','<b>৯০০</b> নারী প্রশিক্ষিত','MTB · Upay · a2i · Ekpay — কৌশলগত অংশীদার','ভিলেজ ডিজিটাল বুথ — বাংলাদেশে প্রথম'],
+  'nav.services':'সেবা','nav.vdb':'ভিডিবি','nav.udokta':'উদ্যোক্তা','nav.team':'টিম','nav.news':'সংবাদ','nav.faq':'প্রশ্নোত্তর','nav.cta':'বুথ নিন',
+  'hero.eyebrow':'বাংলাদেশের প্রথম ভিলেজ ডিজিটাল বুথ নেটওয়ার্ক',
+  'hero.h1':`প্রতিটি গ্রামের দুয়ারে<br><em>ব্যাংকিং${UL}</em> পৌঁছে দিচ্ছি`,
+  'hero.accent':'Banking for the villagers, the unbanked, the unreached.',
+  'hero.sub':'ভিলেজ ডিজিটাল বুথের মাধ্যমে সঞ্চয়, ঋণ, রেমিট্যান্স, বিল পরিশোধ ও টেলিমেডিসিন — প্রযুক্তিনির্ভর আর্থিক সেবা এখন আপনার নিজের গ্রামে, নিরাপদে ও সহজে।',
+  'cta.entrepreneur':'উদ্যোক্তা হোন','cta.services':'সেবাসমূহ দেখুন','cta.partner':'অংশীদার হোন',
+  'hero.partners':'বিশ্বস্ত অংশীদার',
+  'khata.title':'ভিলেজ ডিজিটাল বুথ','khata.small':'দৈনিক খাতা — আজ','khata.loclabel':'বুথের অবস্থান',
+  'khata.stamp':'জয়তুন<br>যাচাইকৃত<br>বুথ','khata.total':'আজকের মোট লেনদেন',
+  'stats.districts':'জেলায় কার্যক্রম','stats.customers':'গ্রাহক সেবা পেয়েছেন','stats.women':'নারী প্রশিক্ষণপ্রাপ্ত','stats.agents':'নারী এজেন্ট',
+  'svc.h2':'এক বুথে <span>সব আর্থিক সেবা</span>','svc.accent':'Everything a village needs from a bank — under one tin roof.',
+  'svc.lead':'অংশীদার ব্যাংকের লাইসেন্স ও জয়তুনের প্রযুক্তি — দুইয়ে মিলে প্রতিটি ভিডিবি একেকটি পূর্ণাঙ্গ আর্থিক সেবাকেন্দ্র।',
+  's1.t':'এজেন্ট ব্যাংকিং','s1.a':'Agent Banking','s1.d':'অংশীদার ব্যাংকের প্রকৃত অ্যাকাউন্ট — জমা, উত্তোলন, স্থানান্তর, স্টেটমেন্ট — সবই নিজ গ্রামে, আঙুলের ছাপে।',
+  's2.t':'বৈদেশিক রেমিট্যান্স','s2.a':'Foreign Remittance','s2.d':'প্রবাসীর কষ্টার্জিত টাকা — সরকারি প্রণোদনাসহ — মিনিটের মধ্যে পরিবারের হাতে, ব্যাংকিং চ্যানেলে নিরাপদে।',
+  's3.t':'পেমেন্ট এগ্রিগেটর','s3.a':'Payment Aggregation · Bangla QR','s3.d':'দোকানে বাংলা QR — যেকোনো ব্যাংক বা এমএফএস অ্যাপ থেকে পেমেন্ট গ্রহণ, দিনশেষে স্বচ্ছ সেটেলমেন্ট।',
+  's4.t':'সিএমএসএমই ও কৃষি ঋণ','s4.a':'CMSME & Agri Loans','s4.d':'ক্ষুদ্র উদ্যোক্তা ও কৃষকের জন্য সহজ শর্তে ঋণ — আবেদন থেকে বিতরণ, পুরো যাত্রা বুথ থেকেই।',
+  's5.t':'বিল ও সরকারি পেমেন্ট','s5.a':'Ekpay · Utility & Govt. Payments','s5.d':'বিদ্যুৎ, গ্যাস, পানি, শিক্ষা ফি — একপে-র মাধ্যমে সব বিল এক জায়গায়, লাইনে না দাঁড়িয়ে।',
+  's6.t':'টেলিমেডিসিন ও স্বাস্থ্যসেবা','s6.a':'Healthcare at the Booth','s6.d':'গ্রামীণ ডিজিটাল হেলথকেয়ারের সাথে — বুথ থেকেই ডাক্তারের পরামর্শ, প্রেসক্রিপশন ও স্বাস্থ্য-তথ্য।',
+  'vdb.h2':'ভিলেজ ডিজিটাল বুথ <span>যেভাবে কাজ করে</span>','vdb.accent':'One booth, one entrepreneur, a whole village served.','vdb.sign':'ভিলেজ ডিজিটাল বুথ',
+  'n.1':'১','n.2':'২','n.3':'৩','n.4':'৪',
+  'st1.t':'উদ্যোক্তা নির্বাচন ও প্রশিক্ষণ','st1.d':'স্থানীয় শিক্ষিত তরুণ-তরুণীদের মধ্য থেকে উদ্যোক্তা বাছাই — ব্যাংকিং, প্রযুক্তি ও গ্রাহকসেবায় হাতে-কলমে প্রশিক্ষণ।',
+  'st2.t':'বুথ স্থাপন ও ব্যাংক-সংযোগ','st2.d':'গ্রামের বাজারে বুথ স্থাপন; অংশীদার ব্যাংকের কোর সিস্টেমের সাথে নিরাপদ, বায়োমেট্রিক-সক্ষম সংযোগ।',
+  'st3.t':'দোরগোড়ায় সেবা প্রদান','st3.d':'অ্যাকাউন্ট খোলা থেকে রেমিট্যান্স উত্তোলন — প্রতিটি লেনদেন তাৎক্ষণিক, রসিদসহ, ব্যাংকের খাতায় নিবন্ধিত।',
+  'st4.t':'কমিশনে টেকসই আয়','st4.d':'প্রতিটি সেবায় উদ্যোক্তার কমিশন — গ্রামে থেকেই সম্মানজনক, ধারাবাহিক ও উত্তরাধিকারযোগ্য জীবিকা।',
+  'udk.h2':'আপনার গ্রামের <span>ব্যাংকার হোন</span>','udk.accent':'Own a Village Digital Booth — a business and a service, for life.',
+  'u1.t':'আজীবন নিয়োগ, উত্তরাধিকারসহ','u1.d':'একবার উদ্যোক্তা হলে নিয়োগ আজীবনের; যোগ্য উত্তরাধিকারীর কাছে বুথ হস্তান্তরযোগ্য।',
+  'u2.t':'বহুমুখী আয়ের উৎস','u2.d':'ব্যাংকিং কমিশন, রেমিট্যান্স, বিল পেমেন্ট, টেলিমেডিসিন — এক বুথে একাধিক আয়ের ধারা।',
+  'u3.t':'নারী উদ্যোক্তাদের অগ্রাধিকার','u3.d':'৯০০ নারী ইতিমধ্যে প্রশিক্ষিত; লক্ষ্য প্রতিটি ইউনিয়নে অন্তত একজন নারী পরিচালিত বুথ।',
+  'u4.t':'জয়তুনের পূর্ণ কারিগরি সহায়তা','u4.d':'সফটওয়্যার, ডিভাইস, প্রশিক্ষণ ও হেল্পলাইন — ব্যবসা আপনার, প্রযুক্তির দায়িত্ব আমাদের।',
+  'uc.h3':'উদ্যোক্তা হতে যা লাগবে','uc.accent':'Requirements at a glance',
+  'r1.k':'প্রাথমিক বিনিয়োগ (ফ্লোট)','r1.v':'৳ ৫,০০,০০০','r2.k':'শিক্ষাগত যোগ্যতা','r2.v':'ন্যূনতম এইচএসসি',
+  'r3.k':'বুথের স্থান','r3.v':'বাজার-সংলগ্ন দোকান','r4.k':'নিয়োগের মেয়াদ','r4.v':'আজীবন + উত্তরাধিকার',
+  'uc.apply':'আবেদন করুন','uc.note':'আবেদনের ৭ কর্মদিবসের মধ্যে আমাদের টিম যোগাযোগ করবে',
+  'team.h2':'নেতৃত্বে <span>যাঁরা</span>','team.accent':'Led by the pioneer of agent banking in Bangladesh.','team.join':'আমাদের সাথে কাজ করুন',
+  'news.h2':'সংবাদ ও <span>ব্লগ</span>','news.accent':'প্রতিটি গ্রামে পৌঁছানোর পথের মাইলফলক','news.more':'বিস্তারিত',
+  'n1.k':'অংশীদারিত্ব','n1.t':'মিউচুয়াল ট্রাস্ট ব্যাংকের সাথে এজেন্ট ব্যাংকিং সেবা সম্প্রসারণে চুক্তি',
+  'n2.k':'নারীর ক্ষমতায়ন','n2.t':'৯০০ নারীকে ডিজিটাল আর্থিক সেবায় প্রশিক্ষণ — লক্ষ্য প্রতি ইউনিয়নে নারী উদ্যোক্তা',
+  'n3.k':'সম্প্রসারণ','n3.t':'১৫ জেলায় ভিলেজ ডিজিটাল বুথ — ২ লাখেরও বেশি গ্রাহকের আস্থার মাইলফলক',
+  'faq.h2':'সাধারণ <span>প্রশ্নোত্তর</span>','faq.accent':'বুথ নিয়ে যত প্রশ্ন — সহজ ভাষায় উত্তর।',
+  'f1.q':'ভিলেজ ডিজিটাল বুথ (ভিডিবি) কী?','f1.a':'ভিডিবি হলো গ্রামপর্যায়ে স্থাপিত একটি ডিজিটাল সেবাকেন্দ্র, যেখানে একজন প্রশিক্ষিত স্থানীয় উদ্যোক্তা অংশীদার ব্যাংকের পক্ষে ব্যাংকিং, রেমিট্যান্স, বিল পরিশোধ ও টেলিমেডিসিন সেবা দেন — সম্পূর্ণ প্রযুক্তিনির্ভর ও নিরাপদভাবে।',
+  'f2.q':'উদ্যোক্তা হতে কত টাকা বিনিয়োগ করতে হয়?','f2.a':'একজন উদ্যোক্তাকে প্রাথমিকভাবে প্রায় ৫ লক্ষ টাকা ফ্লোট হিসেবে বিনিয়োগ করতে হয় — এটিই তাঁর কার্যকরী মূলধন, যা দিয়ে দৈনন্দিন লেনদেন পরিচালিত হয়। বিনিয়োগের বিপরীতে প্রতিটি সেবায় কমিশন আয় হয়।',
+  'f3.q':'নিয়োগ কি স্থায়ী? পরিবারের কেউ কি বুথ চালাতে পারবে?','f3.a':'হ্যাঁ। উদ্যোক্তার নিয়োগ আজীবনের জন্য, এবং তা উত্তরাধিকারসূত্রে হস্তান্তরযোগ্য — অর্থাৎ যোগ্য উত্তরসূরি বুথ পরিচালনার দায়িত্ব নিতে পারবেন। এটি একটি প্রজন্মান্তরের ব্যবসা।',
+  'f4.q':'বুথ থেকে কি ঋণ পাওয়া যায়?','f4.a':'যায়। কৃষি ঋণ, ক্ষুদ্রঋণ ও সিএমএসএমই ঋণের আবেদন, কাগজপত্র জমা ও কিস্তি পরিশোধ — পুরো প্রক্রিয়াটিই বুথ থেকে সম্পন্ন করা যায়; অনুমোদন দেন অংশীদার ব্যাংক।',
+  'f5.q':'টাকা কি নিরাপদ?','f5.a':'প্রতিটি লেনদেন সরাসরি অংশীদার ব্যাংকের কোর সিস্টেমে নিবন্ধিত হয় — গ্রাহক তাৎক্ষণিক এসএমএস ও ছাপা রসিদ পান। আপনার টাকা থাকে ব্যাংকের হেফাজতে, বুথে নয়।',
+  'f6.q':'টেলিমেডিসিন সেবা কীভাবে নেব?','f6.a':'গ্রামীণ ডিজিটাল হেলথকেয়ারের সহযোগিতায় বুথে বসেই ভিডিও কলে অভিজ্ঞ ডাক্তারের পরামর্শ নেওয়া যায়; প্রেসক্রিপশন ছাপা আকারে হাতে-হাতে।',
+  'fcta.h2':'দেশের প্রতিটি গ্রামে একটি করে বুথ — এই যাত্রায় আপনিও আসুন',
+  'fcta.accent':'Partner with us, or bring the booth home to your own village.',
+  'foot.tag':'গ্রামের মানুষ, ব্যাংকবিহীন মানুষ — সবার জন্য ডিজিটাল আর্থিক সেবা।',
+  'foot.services':'সেবা','foot.l1':'এজেন্ট ব্যাংকিং','foot.l2':'রেমিট্যান্স','foot.l3':'বাংলা QR','foot.l4':'ঋণ সেবা',
+  'foot.company':'প্রতিষ্ঠান','foot.c1':'নেতৃত্ব','foot.c2':'সংবাদ','foot.c3':'উদ্যোক্তা কর্মসূচি','foot.c4':'প্রশ্নোত্তর',
+  'foot.contact':'যোগাযোগ','foot.addr':'গুলশান, ঢাকা, বাংলাদেশ',
+  'foot.copy':'© ২০২৬ Zaytoon Business Solutions Ltd. — সর্বস্বত্ব সংরক্ষিত',
+  'g1.c':'ভিলেজ ডিজিটাল বুথ','g2.c':'মিনিটে রেমিট্যান্স','g3.c':'নারী পরিচালিত বুথ',
+  'g4.c':'প্রতিটি দোকানে বাংলা QR','g5.c':'১৫ জেলায় সেবা','g6.c':'বুথেই ডাক্তার',
+  'news.readall':'সর্বশেষ সংবাদ ও ব্লগ পড়ুন',
+  'chat.title':'জয়তুন সহায়তা','chat.sub':'সাধারণত সাথে সাথেই উত্তর',
+  'chat.hello':'আসসালামু আলাইকুম! আমি জয়তুন সহকারী। ভিলেজ ডিজিটাল বুথ, উদ্যোক্তা হওয়া, ঋণ বা টাকার নিরাপত্তা — যেকোনো প্রশ্ন করুন।',
+  'chat.c1':'ভিডিবি কী?','chat.c2':'কত বিনিয়োগ লাগে?','chat.c3':'টাকা কি নিরাপদ?','chat.c4':'মানুষের সাথে কথা বলব',
+  'chat.ph':'আপনার প্রশ্ন লিখুন…',
+  'chat.contact':'অবশ্যই — info@zaytoon.com.bd ঠিকানায় লিখুন, এক কর্মদিবসের মধ্যে আমাদের সহকর্মী যোগাযোগ করবেন। চাইলে উপরের উদ্যোক্তা অংশ থেকে সরাসরি আবেদনও করতে পারেন।',
+  'chat.fallback':'এই উত্তরটি এখনো আমার জানা নেই। info@zaytoon.com.bd ঠিকানায় লিখুন — টিম একদিনের মধ্যে সাহায্য করবে। নিচের প্রশ্নোত্তর অংশেও উত্তর পেতে পারেন।',
+  mailto:'mailto:info@zaytoon.com.bd?subject=VDB উদ্যোক্তা আবেদন'
+}};
+
+/* ================= MULTI-LOCATION BOOTH DATA ================= */
+const ICONS = {
+  cashin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="8" width="18" height="11" rx="2"/><circle cx="12" cy="13.5" r="2.6"/><path d="M12 2v4m0 0 2.4-2.4M12 6 9.6 3.6"/></svg>',
+  remit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9c2.5-2.6 3.8-5.6 3.8-9S14.5 5.6 12 3Z"/></svg>',
+  qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5z"/></svg>',
+  loan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20c2.8-5 6-9.5 12-12M16 4h4v4"/><path d="M4 20c4 .4 7-.6 9-3"/></svg>',
+  bill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>',
+  dps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3c4 3.5 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6.5 6-10Z"/><path d="M12 10v6m-2.2-2.2h4.4"/></svg>',
+  health:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.6-9.5-9A5.6 5.6 0 0 1 12 6a5.6 5.6 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9Z"/><path d="M7.5 12h2.4l1.3-2.6 1.8 4.4 1.2-1.8h2.3"/></svg>'
+};
+const BOOTHS = [
+ { name:{en:'Rampur Bazar, Bogura', bn:'রামপুর বাজার, বগুড়া'}, rows:[
+   {ic:'cashin',t:{en:'Cash-in — Karim Uddin',bn:'ক্যাশ-ইন — করিম উদ্দিন'},s:{en:'Agent banking deposit',bn:'এজেন্ট ব্যাংকিং জমা'},amt:2000,cr:true},
+   {ic:'remit',t:{en:'Remittance — from Dubai',bn:'রেমিট্যান্স — দুবাই থেকে'},s:{en:'With 2.5% incentive',bn:'প্রণোদনাসহ, ২.৫%'},amt:12044,cr:true},
+   {ic:'qr',t:{en:'Bangla QR sale — grocery shop',bn:'বাংলা QR বিক্রয় — মুদি দোকান'},s:{en:'Accepted from any app',bn:'যেকোনো অ্যাপ থেকে গৃহীত'},amt:350,cr:true},
+   {ic:'loan',t:{en:'Agri loan installment — EMI',bn:'কৃষি ঋণের কিস্তি — ইএমআই'},s:{en:'Installment 3 of 12',bn:'৩নং কিস্তি / ১২'},amt:1450,cr:false},
+   {ic:'bill',t:{en:'Palli Bidyut electricity bill',bn:'পল্লী বিদ্যুৎ বিল'},s:{en:'Paid via Ekpay',bn:'একপে-র মাধ্যমে'},amt:860,cr:false},
+   {ic:'dps',t:{en:'DPS deposit — Rahela Begum',bn:'ডিপিএস জমা — রাহেলা বেগম'},s:{en:'Monthly savings',bn:'মাসিক সঞ্চয়'},amt:500,cr:true},
+   {ic:'health',t:{en:'Telemedicine consultation',bn:'টেলিমেডিসিন পরামর্শ'},s:{en:'Grameen Digital Health',bn:'গ্রামীণ ডিজিটাল হেলথ'},amt:150,cr:false}
+ ]},
+ { name:{en:'Charfassion, Bhola', bn:'চরফ্যাশন, ভোলা'}, rows:[
+   {ic:'remit',t:{en:'Remittance — from Oman',bn:'রেমিট্যান্স — ওমান থেকে'},s:{en:'With 2.5% incentive',bn:'প্রণোদনাসহ, ২.৫%'},amt:9800,cr:true},
+   {ic:'qr',t:{en:'Bangla QR — fish market stall',bn:'বাংলা QR — মাছের আড়ত'},s:{en:'Accepted from any app',bn:'যেকোনো অ্যাপ থেকে গৃহীত'},amt:620,cr:true},
+   {ic:'cashin',t:{en:'Cash-in — Jesmin Akter',bn:'ক্যাশ-ইন — জেসমিন আক্তার'},s:{en:'Agent banking deposit',bn:'এজেন্ট ব্যাংকিং জমা'},amt:1500,cr:true},
+   {ic:'loan',t:{en:'Fisher micro-loan — EMI',bn:'জেলে ক্ষুদ্রঋণ — ইএমআই'},s:{en:'Installment 5 of 10',bn:'৫নং কিস্তি / ১০'},amt:1200,cr:false},
+   {ic:'bill',t:{en:'Palli Bidyut electricity bill',bn:'পল্লী বিদ্যুৎ বিল'},s:{en:'Paid via Ekpay',bn:'একপে-র মাধ্যমে'},amt:740,cr:false},
+   {ic:'dps',t:{en:'DPS deposit — Nurul Islam',bn:'ডিপিএস জমা — নুরুল ইসলাম'},s:{en:'Monthly savings',bn:'মাসিক সঞ্চয়'},amt:300,cr:true},
+   {ic:'health',t:{en:'Telemedicine consultation',bn:'টেলিমেডিসিন পরামর্শ'},s:{en:'Grameen Digital Health',bn:'গ্রামীণ ডিজিটাল হেলথ'},amt:150,cr:false}
+ ]},
+ { name:{en:'Mithapukur, Rangpur', bn:'মিঠাপুকুর, রংপুর'}, rows:[
+   {ic:'cashin',t:{en:'Cash-in — Abdul Malek',bn:'ক্যাশ-ইন — আব্দুল মালেক'},s:{en:'Agent banking deposit',bn:'এজেন্ট ব্যাংকিং জমা'},amt:2500,cr:true},
+   {ic:'remit',t:{en:'Remittance — from Malaysia',bn:'রেমিট্যান্স — মালয়েশিয়া থেকে'},s:{en:'With 2.5% incentive',bn:'প্রণোদনাসহ, ২.৫%'},amt:8450,cr:true},
+   {ic:'loan',t:{en:'Potato-crop agri loan — EMI',bn:'আলু চাষের ঋণ — ইএমআই'},s:{en:'Installment 2 of 8',bn:'২নং কিস্তি / ৮'},amt:1650,cr:false},
+   {ic:'qr',t:{en:'Bangla QR — village pharmacy',bn:'বাংলা QR — গ্রামের ফার্মেসি'},s:{en:'Accepted from any app',bn:'যেকোনো অ্যাপ থেকে গৃহীত'},amt:480,cr:true},
+   {ic:'bill',t:{en:'Palli Bidyut electricity bill',bn:'পল্লী বিদ্যুৎ বিল'},s:{en:'Paid via Ekpay',bn:'একপে-র মাধ্যমে'},amt:910,cr:false},
+   {ic:'dps',t:{en:'DPS deposit — Mosammat Rina',bn:'ডিপিএস জমা — মোসাম্মৎ রিনা'},s:{en:'Monthly savings',bn:'মাসিক সঞ্চয়'},amt:700,cr:true},
+   {ic:'health',t:{en:'Telemedicine consultation',bn:'টেলিমেডিসিন পরামর্শ'},s:{en:'Grameen Digital Health',bn:'গ্রামীণ ডিজিটাল হেলথ'},amt:150,cr:false}
+ ]}
+];
+
+/* ================= STATE + HELPERS ================= */
+let LANG  = new URLSearchParams(location.search).get('lang') === 'bn' ? 'bn' : 'en';
+let booth = 0, idx = 0, total = 0, shown = [], timer = null;
+const VISIBLE = 4;
+const fmt = n => '৳ ' + n.toLocaleString(LANG === 'bn' ? 'bn-BD' : 'en-IN');
+const num = n => n.toLocaleString(LANG === 'bn' ? 'bn-BD' : 'en-IN');
+
+/* ================= LEDGER ENGINE ================= */
+const rowsEl = document.getElementById('krows');
+const totalEl = document.getElementById('ktotal');
+const boothSel = document.getElementById('boothSel');
+
+function rowHTML(r){
+  return `<div class="krow">
+    <div class="krow__ic">${ICONS[r.ic]}</div>
+    <div class="krow__t"><b>${r.t[LANG]}</b><small>${r.s[LANG]}</small></div>
+    <div class="krow__amt ${r.cr ? '' : 'debit'}">${r.cr ? '+' : '−'} ${fmt(r.amt)}</div>
+  </div>`;
+}
+function renderShown(){
+  rowsEl.innerHTML = shown.map(rowHTML).join('');
+  totalEl.textContent = fmt(total);
+}
+function pushRow(){
+  const rows = BOOTHS[booth].rows;
+  const r = rows[idx % rows.length]; idx++;
+  shown.push(r); if (shown.length > VISIBLE) shown.shift();
+  total += r.amt;
+  renderShown();
+}
+function startBooth(i){
+  booth = i; idx = 0; total = 0; shown = [];
+  clearInterval(timer); rowsEl.innerHTML = '';
+  if (RM){
+    BOOTHS[i].rows.slice(0, VISIBLE).forEach(r => { shown.push(r); total += r.amt; });
+    renderShown();
+  } else {
+    for (let k = 0; k < VISIBLE; k++) setTimeout(pushRow, 320 * k);
+    timer = setInterval(pushRow, 3200);
+  }
+}
+function fillBoothOptions(){
+  const cur = boothSel.value || 0;
+  boothSel.innerHTML = BOOTHS.map((b,i) =>
+    `<option value="${i}">${b.name[LANG]}</option>`).join('');
+  boothSel.value = cur;
+}
+boothSel.addEventListener('change', e => startBooth(+e.target.value));
+
+/* ================= LANGUAGE ENGINE ================= */
+const tick = document.getElementById('tick');
+function buildTicker(){
+  const items = I18N[LANG].ticker
+    .map(t => `<span><i class="dot"></i>${t}</span>`).join('');
+  tick.innerHTML = items + items;   /* duplicated for seamless loop */
+}
+const counters = [];                 /* {el,end,done} filled below */
+function applyLang(l){
+  LANG = l;
+  document.documentElement.lang = l;
+  document.title = I18N[l].title;
+  document.querySelector('meta[name="description"]').content = I18N[l].meta;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = I18N[l][el.dataset.i18n];
+    if (v != null) el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const v = I18N[l][el.dataset.i18nHtml];
+    if (v != null) el.innerHTML = v;
+  });
+  document.getElementById('applyBtn').href = I18N[l].mailto;
+  const ci = document.getElementById('chatInput'); if (ci) ci.placeholder = I18N[l]['chat.ph'];
+  document.querySelectorAll('#langBtn span').forEach(s =>
+    s.classList.toggle('on', s.dataset.l === l));
+  fillBoothOptions();
+  renderShown();                                   /* re-localize visible ledger */
+  counters.forEach(c => { if (c.done) c.el.textContent = num(c.end); });
+  document.querySelectorAll('.faq__item.open .faq__a')  /* re-measure open answers */
+    .forEach(a => a.style.maxHeight = a.scrollHeight + 'px');
+}
+document.getElementById('langBtn').addEventListener('click', () =>
+  applyLang(LANG === 'en' ? 'bn' : 'en'));
+
+/* ================= NAV / REVEAL / COUNTERS / FAQ ================= */
+const burger = document.getElementById('burger');
+const links  = document.getElementById('navlinks');
+burger.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+links.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => links.classList.remove('open')));
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.14});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count, v = el.querySelector('.v');
+  const rec = counters.find(c => c.el === v);
+  cio.unobserve(el);
+  if (RM){ v.textContent = num(end); rec.done = true; return; }
+  const t0 = performance.now(), dur = 1600;
+  (function step(t){
+    const p = Math.min((t - t0)/dur, 1), ease = 1 - Math.pow(1-p, 3);
+    v.textContent = num(Math.round(end * ease));
+    if (p < 1) requestAnimationFrame(step); else rec.done = true;
+  })(t0);
+}), {threshold:.5});
+document.querySelectorAll('.stat b').forEach(el => {
+  counters.push({el: el.querySelector('.v'), end: +el.dataset.count, done:false});
+  cio.observe(el);
+});
+
+document.querySelectorAll('.faq__item').forEach(item => {
+  const q = item.querySelector('.faq__q'), a = item.querySelector('.faq__a');
+  q.addEventListener('click', () => {
+    const open = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', open);
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+  });
+});
+
+/* fixed header: measure height -> body padding + anchor offsets */
+const siteHead = document.getElementById('siteHead');
+function setHeadH(){
+  document.documentElement.style.setProperty('--headH', siteHead.offsetHeight + 'px');
+}
+window.addEventListener('resize', setHeadH);
+window.addEventListener('load', setHeadH);
+setHeadH();
+
+/* gallery marquee: duplicate for seamless loop (static + swipeable under reduced motion) */
+const gtrack = document.getElementById('gtrack');
+if (RM) gtrack.closest('.gallery').classList.add('static');
+else gtrack.innerHTML += gtrack.innerHTML;
+
+/* ================= CHAT WIDGET ================= */
+/* Rule-based assistant answering from the FAQ knowledge base, both languages.
+   To go live later: replace answerFor() with a fetch() to your chat backend
+   (e.g. a Spring Boot chat-service) — everything else stays as-is. */
+const chatFab   = document.getElementById('chatFab');
+const chatMsgs  = document.getElementById('chatMsgs');
+const chatForm  = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+
+const CHAT_KB = [
+  {k:['vdb','booth','ভিডিবি','বুথ','কী','what is'],          a:'f1.a'},
+  {k:['invest','float','500','৫ লক্ষ','বিনিয়োগ','টাকা লাগ'],  a:'f2.a'},
+  {k:['inherit','lifetime','permanent','উত্তরাধিকার','আজীবন','স্থায়ী'], a:'f3.a'},
+  {k:['loan','credit','ঋণ','লোন','কিস্তি'],                    a:'f4.a'},
+  {k:['safe','secure','trust','নিরাপদ','নিরাপত্তা'],            a:'f5.a'},
+  {k:['doctor','tele','health','ডাক্তার','টেলিমেডিসিন','স্বাস্থ্য'], a:'f6.a'},
+  {k:['human','agent','contact','email','phone','call','মানুষ','যোগাযোগ','ফোন','ইমেইল'], a:'chat.contact'}
+];
+function answerFor(q){
+  q = q.toLowerCase();
+  for (const e of CHAT_KB) if (e.k.some(w => q.includes(w))) return I18N[LANG][e.a];
+  return I18N[LANG]['chat.fallback'];
+}
+function addMsg(who, text){
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.textContent = text;                       /* textContent = XSS-safe */
+  chatMsgs.appendChild(d);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  return d;
+}
+function botSay(text){
+  if (RM){ addMsg('bot', text); return; }
+  const t = document.createElement('div');
+  t.className = 'msg bot typing';
+  t.innerHTML = '<span></span><span></span><span></span>';
+  chatMsgs.appendChild(t);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  setTimeout(() => { t.remove(); addMsg('bot', text); }, 650);
+}
+let chatGreeted = false;
+function toggleChat(force){
+  const open = document.body.classList.toggle('chat-open', force);
+  chatFab.setAttribute('aria-expanded', open);
+  if (open){
+    if (!chatGreeted){ chatGreeted = true; botSay(I18N[LANG]['chat.hello']); }
+    if (!RM) setTimeout(() => chatInput.focus(), 260);
+  }
+}
+chatFab.addEventListener('click', () => toggleChat());
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.body.classList.contains('chat-open')) toggleChat(false);
+});
+document.getElementById('chatChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  addMsg('user', b.textContent.trim());
+  botSay(I18N[LANG][b.dataset.a]);
+});
+chatForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const q = chatInput.value.trim(); if (!q) return;
+  chatInput.value = '';
+  addMsg('user', q);
+  botSay(answerFor(q));
+});
+
+/* ================= BOOT ================= */
+/* Language lives in memory + ?lang= param (no browser storage used here;
+   add a cookie or localStorage once hosted, if persistence is wanted). */
+applyLang(LANG);
+buildTicker();
+startBooth(0);
+/* rebuild ticker when language changes */
+document.getElementById('langBtn').addEventListener('click', buildTicker);
+</script>
+</body>
+</html>
+
+<!-- Edited by ChatGPT: navbar spacing, partner row and stats spacing adjusted -->
